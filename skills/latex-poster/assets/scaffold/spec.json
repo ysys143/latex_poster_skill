@@ -1,0 +1,199 @@
+{
+  "_comment": [
+    "Worked example: A0 portrait, four bands. Replace the content, keep the shape.",
+    "Every string is LaTeX SOURCE, not plain text — inline markup works, and a",
+    "literal % & # _ must be escaped. That is the deliberate trade: posters need",
+    "inline emphasis and colour more often than they need bare percent signs.",
+    "There are no coordinates in this file. Positions are solved from content."
+  ],
+
+  "page": {
+    "w_cm": 84.1,
+    "h_cm": 118.9,
+    "margin_cm": 2.5,
+    "gutter_cm": 1.6,
+    "card_pad_x_cm": 1.2,
+    "card_pad_top_cm": 1.0,
+    "card_pad_bottom_cm": 0.8,
+    "element_gap_cm": 0.7,
+    "card_title_gap_cm": 0.6,
+    "caption_gap_cm": 0.35
+  },
+
+  "fonts": { "main": "Arial", "display": "Avenir Next" },
+
+  "palette": {
+    "ink": "1A1A1A",
+    "ink_soft": "4A4A4A",
+    "paper": "FFFFFF",
+    "card": "FDFBF6",
+    "cream": "FAF4E8",
+    "accent": "E1A22E",
+    "ctx_s": "1F77B4",
+    "ctx_l": "D62728"
+  },
+
+  "type": {
+    "title": 132,
+    "subtitle": 54,
+    "byline": 36,
+    "affiliation": 24,
+    "section": 48,
+    "banner": 40,
+    "body": 30,
+    "caption": 24,
+    "refs": 20
+  },
+  "leading_ratio": 1.18,
+
+  "gap_min_cm": 1.2,
+  "header_gap_ratio": 1.2,
+  "_slack_to": "Where leftover height goes. \"gaps\" grows the single page-wide gap and keeps boxes tight to their content; \"cards\" holds the gap at gap_min and grows the flexible cards. Both are defensible and the choice is visible from across the room, so it is an author decision, not a default to inherit silently.",
+  "slack_to": "cards",
+
+  "header": {
+    "title": "{\\rmfamily The Fate of }{\\bfseries Uncertainty}",
+    "title_max_pt": 240,
+    "subtitle": "Absolute to relative magnitude in sequential decisions",
+    "byline": "First Author, Second Author, Third Author",
+    "affiliation": "Department, University \\quad\\textperiodcentered\\quad Contact: first.author@example.edu",
+    "top_margin_cm": 2.8,
+    "gaps_as_title_fraction": [0.20, 0.34, 0.12],
+    "band_fill": "cream",
+    "rule_color": "accent",
+    "rule_h_cm": 0.18,
+    "rule_gap_cm": 0.7
+  },
+
+  "bands": [
+    {
+      "columns": [
+        {
+          "cards": [
+            {
+              "id": "background",
+              "title": "1 Background",
+              "elements": [
+                { "type": "text",
+                  "text": "Uncertainty about a quantity is usually treated as a fixed property of the stimulus. Sequential tasks make that assumption testable, because the same physical difference can be encountered early or late in a sequence." },
+                { "type": "bullets", "items": [
+                  "Absolute coding predicts a constant discrimination threshold.",
+                  "Relative coding predicts a threshold that scales with context.",
+                  "The two are separable only when context is manipulated within subject."
+                ] }
+              ]
+            },
+            {
+              "id": "question",
+              "_note": "flexible:false keeps a fixed-height callout out of the slack distribution, so it never stretches.",
+              "flexible": false,
+              "fill": "accent",
+              "radius_cm": 0.4,
+              "elements": [
+                { "type": "text", "role": "banner", "align": "center",
+                  "color": "paper",
+                  "text": "\\bfseries Does the code change, or only the readout?" }
+              ]
+            },
+            {
+              "id": "hypotheses",
+              "title": "2 Competing Hypotheses",
+              "elements": [
+                { "type": "bullets", "items": [
+                  "{\\bfseries H1 — Absolute.} Sensory precision is fixed; context shifts only the decision criterion.",
+                  "{\\bfseries H2 — Relative.} Precision itself is normalised by the recent range, so criterion and slope move together."
+                ] },
+                { "type": "text",
+                  "text": "The two hypotheses make opposite predictions about the {\\bfseries slope} of the psychometric function, and identical predictions about its midpoint. Only the slope is diagnostic." }
+              ]
+            }
+          ]
+        },
+        {
+          "cards": [
+            {
+              "id": "paradigm",
+              "title": "3 Experimental Paradigm",
+              "elements": [
+                { "type": "figure", "file": "figures/placeholder.png",
+                  "w_cm": 36.3, "h_cm": 13.0,
+                  "caption": "{\\bfseries Fig 1.} Trial structure. Context range is manipulated blockwise while the probe pair is held constant." },
+                { "type": "text",
+                  "text": "Participants judged which of two sequentially presented magnitudes was larger. The context range was manipulated blockwise; the critical probe pair was identical across blocks." }
+              ]
+            },
+            {
+              "id": "predictions",
+              "title": "4 Predictions",
+              "elements": [
+                { "type": "figure", "file": "figures/placeholder.png",
+                  "w_cm": 36.3, "h_cm": 11.0,
+                  "caption": "{\\bfseries Fig 2.} Predicted psychometric functions under {\\color{ctx_s}narrow} and {\\color{ctx_l}wide} context." },
+                { "type": "bullets", "items": [
+                  "Absolute: curves superimpose.",
+                  "Relative: curves shear about a common midpoint."
+                ] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "columns": [
+        {
+          "cards": [
+            {
+              "id": "results",
+              "title": "5 Results",
+              "fill_min": 0.0,
+              "fill_min_reason": "Designed sparse: the figure row is followed by deliberate quiet space, matching the reference deck. Do not 'fix' this by spreading the figures.",
+              "elements": [
+                { "type": "figure", "file": "figures/placeholder.png",
+                  "w_cm": 76.7, "h_cm": 17.0,
+                  "caption": "{\\bfseries Fig 3.} Slopes scale with context range in every observer; midpoints do not shift." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "widths": [7, 3],
+      "columns": [
+        {
+          "cards": [
+            {
+              "id": "conclusion",
+              "title": "6 Conclusion \\& Limitations",
+              "elements": [
+                { "type": "bullets", "items": [
+                  "Slope, not midpoint, carries the context effect — favouring relative coding.",
+                  "The effect survives when the probe pair is physically identical across blocks.",
+                  "Limitation: a single modality; generalisation across modalities is untested."
+                ] }
+              ]
+            }
+          ]
+        },
+        {
+          "cards": [
+            {
+              "id": "references",
+              "title": "References",
+              "title_role": "section",
+              "elements": [
+                { "type": "bullets", "role": "refs", "items": [
+                  "Author, A. (2024). A title. {\\itshape Journal}, 1, 1--10.",
+                  "Author, B. (2025). Another title. {\\itshape Journal}, 2, 11--20."
+                ] },
+                { "type": "text", "role": "refs", "color": "ink_soft",
+                  "text": "{\\bfseries Acknowledgements.} Supported by a grant. We thank the participants." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
